@@ -66,7 +66,12 @@
 		groups[key].label = title
 	}
 	for (const opt of [...voices.options]) groups[meta.get(opt.value).multi ? 'multi' : 'mono'].appendChild(opt)
-	voices.append(groups.multi, groups.mono)
+	// Multilingues triées par pays d'origine (ordre alphabétique), puis par nom
+	;[...groups.multi.children]
+		.sort((a, b) => { const x = meta.get(a.value), y = meta.get(b.value); return x.regionLabel.localeCompare(y.regionLabel, 'fr') || x.name.localeCompare(y.name, 'fr') })
+		.forEach(o => groups.multi.appendChild(o))
+	// Voix dédiées à la langue en premier, multilingues en dessous
+	voices.append(groups.mono, groups.multi)
 	voices.value = selectedBefore
 
 	// Langue du texte : un seul choix. Les voix multilingues restent toujours proposées
