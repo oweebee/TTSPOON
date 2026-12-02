@@ -574,3 +574,5 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+[hidden] { display: none !important; }

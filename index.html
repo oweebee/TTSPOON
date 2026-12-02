@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <title>TTSpoon — Synthèse vocale</title>
-  <link rel="stylesheet" href="./assets/styles.css?v=2">
+  <link rel="stylesheet" href="./assets/styles.css?v=4">
   <link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
   <link rel="alternate icon" href="assets/favicon.png?v=1" type="image/png">
 </head>
@@ -417,10 +417,10 @@
         <div class="voice-meta" id="voice-meta"></div>
       </div>
 
-      <div class="field">
+      <div class="field" id="text-lang-field">
         <label for="text-lang">Langue du texte</label>
         <select id="text-lang"></select>
-        <small>Évite qu'une voix multilingue bascule sur une autre langue.</small>
+        <small>Voix multilingue : indique la langue du texte pour éviter qu'elle bascule sur une autre.</small>
       </div>
 
       <div class="field slider">
@@ -499,7 +499,7 @@
   <script src="./assets/processing_file.js?v=2"></script>
   <script src="./assets/socket_edge_tts.js?v=3"></script>
   <script src="./assets/script.js?v=3"></script>
-  <script src="./assets/ui.js?v=2"></script>
+  <script src="./assets/ui.js?v=4"></script>
 </body>
 
 </html>

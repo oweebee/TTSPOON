@@ -52,12 +52,22 @@
 		const v = parseVoice(opt.value)
 		meta.set(opt.value, v)
 		let label = v.name
-		if (v.multi) label += ' · multilingue'
 		if (v.expressive) label += ' · expressive'
 		if (v.regionLabel) label += ' (' + v.regionLabel + ')'
 		opt.textContent = label
-		opt.dataset.search = norm(label + ' ' + v.langLabel + ' ' + opt.value)
+		opt.dataset.search = norm(label + ' ' + v.langLabel + ' ' + opt.value + (v.multi ? ' multilingue' : ''))
 	}
+
+	// Regroupement : voix multilingues d'un côté, voix dédiées à une langue de l'autre
+	const selectedBefore = voices.value
+	const groups = {}
+	for (const [key, title] of [['multi', 'Multilingues'], ['mono', 'Dédiées à une langue']]) {
+		groups[key] = document.createElement('optgroup')
+		groups[key].label = title
+	}
+	for (const opt of [...voices.options]) groups[meta.get(opt.value).multi ? 'multi' : 'mono'].appendChild(opt)
+	voices.append(groups.multi, groups.mono)
+	voices.value = selectedBefore
 
 	// Liste des langues
 	const langs = new Map()
@@ -84,6 +94,7 @@
 			opt.hidden = !(okLang && okSearch)
 			if (!opt.hidden && !firstVisible) firstVisible = opt
 		}
+		for (const g of Object.values(groups)) g.hidden = ![...g.children].some(o => !o.hidden)
 		const current = voices.options[voices.selectedIndex]
 		if (!keepSelection && (!current || current.hidden) && firstVisible) {
 			voices.value = firstVisible.value
@@ -94,6 +105,8 @@
 
 	function updateVoiceMeta() {
 		const v = meta.get(voices.value)
+		const langField = $('text-lang-field')
+		if (langField) langField.hidden = !(v && v.multi)
 		if (!v) { voiceMeta.textContent = ''; return }
 		voiceMeta.textContent = v.langLabel + (v.regionLabel ? ' · ' + v.regionLabel : '') + ' · ' + v.loc
 	}
@@ -114,7 +127,8 @@
 	textLang.value = (savedLang && [...textLang.options].some(o => o.value === savedLang)) ? savedLang : 'auto'
 	textLang.addEventListener('change', () => store.set('text_lang', textLang.value))
 	window.tts_text_lang = voiceFull => {
-		if (textLang.value !== 'auto') return textLang.value
+		// Choix forcé appliqué aux seules voix multilingues ; sinon langue de la voix
+		if (textLang.value !== 'auto' && /Multilingual/.test(voiceFull || '')) return textLang.value
 		const m = /\(([^,]+),/.exec(voiceFull || '')
 		return m ? m[1] : ''
 	}
