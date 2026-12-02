@@ -85,8 +85,9 @@
       </div>
 
       <div class="field">
+        <label for="lang-filter">Langue du texte</label>
         <div class="voice-filter">
-          <select id="lang-filter" aria-label="Langue"></select>
+          <select id="lang-filter"></select>
           <input type="search" id="voice-search" placeholder="Rechercher…" aria-label="Rechercher une voix">
         </div>
         <select class="voices" id="voices" name="voices" aria-label="Voix">
@@ -417,11 +418,6 @@
         <div class="voice-meta" id="voice-meta"></div>
       </div>
 
-      <div class="field" id="text-lang-field">
-        <label for="text-lang">Langue du texte</label>
-        <select id="text-lang"></select>
-        <small>Voix multilingue : indique la langue du texte pour éviter qu'elle bascule sur une autre.</small>
-      </div>
 
       <div class="field slider">
         <label for="rate">Vitesse <output id="rate-str">+100%</output></label>
@@ -499,7 +495,7 @@
   <script src="./assets/processing_file.js?v=2"></script>
   <script src="./assets/socket_edge_tts.js?v=3"></script>
   <script src="./assets/script.js?v=3"></script>
-  <script src="./assets/ui.js?v=4"></script>
+  <script src="./assets/ui.js?v=5"></script>
 </body>
 
 </html>

@@ -69,19 +69,24 @@
 	voices.append(groups.multi, groups.mono)
 	voices.value = selectedBefore
 
-	// Liste des langues
+	// Langue du texte : un seul choix. Les voix multilingues restent toujours proposées
+	// (elles liront dans cette langue) ; les voix dédiées sont filtrées sur cette langue.
 	const langs = new Map()
 	for (const v of meta.values()) {
-		if (!langs.has(v.lang)) langs.set(v.lang, { label: v.langLabel, count: 0 })
-		langs.get(v.lang).count++
+		if (!langs.has(v.lang)) langs.set(v.lang, { label: v.langLabel, locs: new Set() })
+		if (/^[a-z]{2,3}-[A-Z]{2}$/.test(v.loc)) langs.get(v.lang).locs.add(v.loc)
 	}
-	const multiCount = [...meta.values()].filter(v => v.multi).length
+	// Locale envoyée au service pour une langue : xx-XX si elle existe, en-US pour l'anglais, sinon la première connue
+	const langLocale = l => {
+		const L = langs.get(l); if (!L) return ''
+		const pref = l === 'en' ? 'en-US' : l + '-' + l.toUpperCase()
+		return L.locs.has(pref) ? pref : ([...L.locs][0] || '')
+	}
 	const addOpt = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; langFilter.appendChild(o) }
-	addOpt('*', `Toutes les langues (${voices.options.length})`)
-	addOpt('multi', `Multilingues (${multiCount})`)
 	;[...langs.entries()]
-		.sort((a, b) => a[1].label.localeCompare(b[1].label, 'fr'))
-		.forEach(([k, l]) => addOpt(k, `${l.label} (${l.count})`))
+		.sort((a, b) => (b[0] === 'fr') - (a[0] === 'fr') || a[1].label.localeCompare(b[1].label, 'fr'))
+		.forEach(([k, l]) => addOpt(k, l.label))
+	addOpt('*', 'Toutes les langues')
 
 	function applyFilter(keepSelection) {
 		const f = langFilter.value
@@ -89,7 +94,7 @@
 		let firstVisible = null
 		for (const opt of voices.options) {
 			const v = meta.get(opt.value)
-			const okLang = f === '*' || (f === 'multi' ? v.multi : v.lang === f)
+			const okLang = f === '*' || v.multi || v.lang === f
 			const okSearch = !q || opt.dataset.search.includes(q)
 			opt.hidden = !(okLang && okSearch)
 			if (!opt.hidden && !firstVisible) firstVisible = opt
@@ -105,30 +110,19 @@
 
 	function updateVoiceMeta() {
 		const v = meta.get(voices.value)
-		const langField = $('text-lang-field')
-		if (langField) langField.hidden = !(v && v.multi)
 		if (!v) { voiceMeta.textContent = ''; return }
-		voiceMeta.textContent = v.langLabel + (v.regionLabel ? ' · ' + v.regionLabel : '') + ' · ' + v.loc
+		const f = langFilter.value
+		if (v.multi && f !== '*') voiceMeta.textContent = 'Multilingue · lira le texte en ' + langs.get(f).label.toLowerCase() + ' (' + langLocale(f) + ')'
+		else voiceMeta.textContent = (v.multi ? 'Multilingue · ' : '') + v.langLabel + (v.regionLabel ? ' · ' + v.regionLabel : '') + ' · ' + v.loc
 	}
 
 	langFilter.addEventListener('change', () => { store.set('voice_lang_filter', langFilter.value); applyFilter(false) })
 	voiceSearch.addEventListener('input', () => applyFilter(false))
 	voices.addEventListener('change', updateVoiceMeta)
 
-	// ---------- Langue du texte (xml:lang envoyé au service) ----------
-	const textLang = $('text-lang')
-	const addLang = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; textLang.appendChild(o) }
-	addLang('auto', 'Automatique (langue de la voix)')
-	const locs = [...new Set([...meta.values()].map(v => v.loc).filter(l => /^[a-z]{2,3}-[A-Z]{2}$/.test(l)))]
-	const locLabel = l => { const v = [...meta.values()].find(x => x.loc === l); return v.langLabel + ' (' + v.regionLabel + ') — ' + l }
-	locs.sort((a, b) => (b.startsWith('fr-') - a.startsWith('fr-')) || locLabel(a).localeCompare(locLabel(b), 'fr'))
-	locs.forEach(l => addLang(l, locLabel(l)))
-	const savedLang = store.get('text_lang')
-	textLang.value = (savedLang && [...textLang.options].some(o => o.value === savedLang)) ? savedLang : 'auto'
-	textLang.addEventListener('change', () => store.set('text_lang', textLang.value))
+	// xml:lang envoyé au service : langue du texte pour une voix multilingue, sinon langue de la voix
 	window.tts_text_lang = voiceFull => {
-		// Choix forcé appliqué aux seules voix multilingues ; sinon langue de la voix
-		if (textLang.value !== 'auto' && /Multilingual/.test(voiceFull || '')) return textLang.value
+		if (/Multilingual/.test(voiceFull || '') && langFilter.value !== '*') return langLocale(langFilter.value)
 		const m = /\(([^,]+),/.exec(voiceFull || '')
 		return m ? m[1] : ''
 	}
@@ -212,9 +206,8 @@
 	document.addEventListener('DOMContentLoaded', () => {
 		const saved = store.get('voice_lang_filter')
 		const cur = meta.get(voices.value)
-		langFilter.value = (saved && [...langFilter.options].some(o => o.value === saved)) ? saved : (cur ? cur.lang : '*')
-		const curVisible = () => { const v = meta.get(voices.value); const f = langFilter.value; return f === '*' || (f === 'multi' ? v.multi : v.lang === f) }
-		if (cur && !curVisible()) langFilter.value = cur.lang
+		langFilter.value = (saved && [...langFilter.options].some(o => o.value === saved)) ? saved : (cur ? cur.lang : 'fr')
+		if (cur && !cur.multi && langFilter.value !== '*' && cur.lang !== langFilter.value) langFilter.value = cur.lang
 		applyFilter(true)
 		ranges.forEach(paintRange)
 		updateCount()
