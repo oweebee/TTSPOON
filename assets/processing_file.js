@@ -81,15 +81,6 @@ class ProcessingFile {
 		}
 	  }
 
-	  if (pointsSelect.value !== 'Ne pas remplacer les points') {
-		  if (pointsSelect.value == 'Remplacer par trois lignes') {
-			  fix_text = fix_text.replace(/\./g, '\r\n\r\n\r\n\r\n')
-		  } else {
-			  var new_point = pointsSelect.value[pointsSelect.value.length - 1]
-			  fix_text = fix_text.replace(/\./g, new_point)
-		  }
-	  }
-
 	  const pointsList = fix_text.split('\n').filter(Boolean);
 	  return pointsList;
 	}

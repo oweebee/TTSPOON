@@ -66,6 +66,8 @@
           <button id="newline-after-punct-btn" class="btn tool">Retour à la ligne après . ? ! ; : et guillemets</button>
           <button id="margin-lowercase-btn" class="btn tool">Ramener à la marge les lignes commençant par une majuscule</button>
           <button id="margin-indented-capital-btn" class="btn tool">Retour à la ligne si 5 espaces ou plus précèdent une majuscule</button>
+          <button id="eol-dots-remove-btn" class="btn tool">Supprimer les points en fin de ligne</button>
+          <button id="eol-dots-semicolon-btn" class="btn tool">Remplacer les points en fin de ligne par « ; »</button>
         </div>
         <div class="replace-row">
           <input type="text" id="replace-word-from" placeholder="Rechercher (même dans un mot)">
@@ -453,18 +455,6 @@
           <input type="range" step="1" class="restartdelay" id="restartdelay">
         </div>
 
-        <div class="field">
-          <label for="pointsselect">Points dans le texte</label>
-          <select class="pointsselect" id="pointsselect" name="pointsselect">
-            <option>Ne pas remplacer les points</option>
-            <option>Remplacer les points par ,</option>
-            <option>Remplacer les points par ;</option>
-            <option>Remplacer les points par :</option>
-            <option>Remplacer les points par -</option>
-            <option>Remplacer par trois lignes</option>
-          </select>
-        </div>
-
         <fieldset class="dict">
           <legend>Dictionnaire de prononciation</legend>
           <label class="switch" for="lexx_use">Utiliser le dictionnaire
@@ -505,10 +495,10 @@
   <script src="./assets/env-config.js?v=1"></script>
   <script src="./assets/auth.js?v=1"></script>
   <script src="./assets/jszip.min.js"></script>
-  <script src="./assets/texts_converter.js?v=1"></script>
-  <script src="./assets/processing_file.js?v=1"></script>
+  <script src="./assets/texts_converter.js?v=2"></script>
+  <script src="./assets/processing_file.js?v=2"></script>
   <script src="./assets/socket_edge_tts.js?v=3"></script>
-  <script src="./assets/script.js?v=2"></script>
+  <script src="./assets/script.js?v=3"></script>
   <script src="./assets/ui.js?v=2"></script>
 </body>
 

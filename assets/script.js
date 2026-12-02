@@ -12,7 +12,6 @@ const restart_delay_str = document.querySelector('#restartdelay-str')
 const voice = document.querySelector('.voices')
 const saveButton = document.querySelector('.save')
 const settingsButton = document.querySelector('.settingsbutton')
-const pointsSelect = document.querySelector('.pointsselect')
 const textArea = document.getElementById('text-area')
 const statArea = document.getElementById('stat-area')
 const stat_info = document.querySelector('#stat-info')
@@ -29,6 +28,8 @@ const cleanLinebreaksBtn = document.getElementById('clean-linebreaks-btn')
 const newlineAfterPunctBtn = document.getElementById('newline-after-punct-btn')
 const marginLowercaseBtn = document.getElementById('margin-lowercase-btn')
 const marginIndentedCapitalBtn = document.getElementById('margin-indented-capital-btn')
+const eolDotsRemoveBtn = document.getElementById('eol-dots-remove-btn')
+const eolDotsSemicolonBtn = document.getElementById('eol-dots-semicolon-btn')
 const replaceWordFrom = document.getElementById('replace-word-from')
 const replaceWordTo = document.getElementById('replace-word-to')
 const replaceWordBtn = document.getElementById('replace-word-btn')
@@ -127,6 +128,8 @@ cleanLinebreaksBtn.addEventListener('click', e => clean_linebreaks())
 newlineAfterPunctBtn.addEventListener('click', e => newline_after_punct())
 marginLowercaseBtn.addEventListener('click', e => margin_lowercase())
 marginIndentedCapitalBtn.addEventListener('click', e => margin_indented_capital())
+eolDotsRemoveBtn.addEventListener('click', e => replace_eol_dots(''))
+eolDotsSemicolonBtn.addEventListener('click', e => replace_eol_dots(';'))
 replaceWordBtn.addEventListener('click', e => replace_word())
 
 //save_alloneButton.addEventListener('click', e => start_allone())
@@ -251,6 +254,14 @@ function margin_indented_capital() {
 	textArea.value = textArea.value.split('\n').map(line => {
 		return line.replace(/ {5,}(?=[A-ZÀ-ÖØ-Þ])/g, '\n')
 	}).join('\n')
+}
+
+// Point final de ligne (espaces de fin ignorés) ; les points de suspension « ... » sont conservés.
+function replace_eol_dots(replacement) {
+	book_loaded = false
+	textArea.value = textArea.value.split('\n').map(line =>
+		line.replace(/(?<!\.)\.([ \t\u00A0\r]*)$/, replacement + '$1')
+	).join('\n')
 }
 
 function margin_lowercase() {
@@ -587,7 +598,6 @@ const start = () => {
 
 function save_settings() {
 	localStorage.setItem('restart_delay_value', restart_delay.value)
-	localStorage.setItem('pointsSelect_value'         , pointsSelect.value          )
 	localStorage.setItem('voice_value'                , voice.value                 )
 	localStorage.setItem('rate_value'                 , rate.value                  )
 	localStorage.setItem('pitch_value'                , pitch.value                 )
@@ -601,7 +611,6 @@ function save_settings() {
 function load_settings() {
 	const delay = localStorage.getItem('restart_delay_value')
 	if (delay !== null) restart_delay.value = delay
-	if (localStorage.getItem('pointsSelect_value'         )) { pointsSelect.value          = localStorage.getItem('pointsSelect_value'         ) }
 	if (localStorage.getItem('voice_value'                )) { voice.value                 = localStorage.getItem('voice_value'                ) }
 	if (localStorage.getItem('rate_value'                 )) { rate.value                  = localStorage.getItem('rate_value'                 ) }
 	if (localStorage.getItem('pitch_value'                )) { pitch.value                 = localStorage.getItem('pitch_value'                ) }
