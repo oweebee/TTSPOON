@@ -72,6 +72,41 @@ async function convertEpubToTxt(epubBinary) {
 }
 
 
+//PDF to TXT (pdf.js 3.11.174, assets/pdfjs) : texte des pages, retours à la ligne du PDF conservés.
+// Un PDF scanné (images sans couche texte) renvoie une chaîne vide.
+async function convertPdfToTxt(pdfBinary) {
+	if (typeof pdfjsLib === 'undefined') throw new Error('lecteur PDF non chargé')
+	pdfjsLib.GlobalWorkerOptions.workerSrc = './assets/pdfjs/pdf.worker.min.js'
+	const data = new Uint8Array(await pdfBinary.arrayBuffer())
+	const pdf = await pdfjsLib.getDocument({ data }).promise
+	const pages = []
+	for (let i = 1; i <= pdf.numPages; i++) {
+		const page = await pdf.getPage(i)
+		const content = await page.getTextContent()
+		let text = ''
+		for (const item of content.items) {
+			if (!('str' in item)) continue
+			text += item.str
+			if (item.hasEOL) text += '\n'
+		}
+		pages.push(text.trim())
+		page.cleanup()
+	}
+	await pdf.destroy()
+	return pages.filter(Boolean).join('\n\n')
+}
+
+// Charge un PDF et le transmet à get_text, avec un message si illisible ou sans texte
+function load_pdf(name, blob) {
+	convertPdfToTxt(blob).then(result => {
+		if (!result.trim()) { stat_info.textContent = name + " : PDF sans texte (scanné ?)"; return }
+		get_text(name, result, true, "", "", "")
+	}).catch(e => {
+		console.log(e)
+		stat_info.textContent = name + " : PDF illisible (" + (e.name === 'PasswordException' ? "protégé par mot de passe" : e.message) + ")"
+	})
+}
+
 //ZIP to TXT
 function convertZipToTxt(zipFile) {
 
@@ -85,6 +120,8 @@ function convertZipToTxt(zipFile) {
 				file.async('text').then( result => get_text(file.name.slice(0, file.name.lastIndexOf(".")), convertFb2ToTxt(result), true, "", "", "") )
 			} else if ( file_name_toLowerCase.endsWith('.epub') ) {
 				file.async('ArrayBuffer').then( result => unzip_epub(file, result) )
+			} else if ( file_name_toLowerCase.endsWith('.pdf') ) {
+				file.async('blob').then( result => load_pdf(file.name.slice(0, file.name.lastIndexOf(".")), result) )
 			}	
         })
     }, function (e) {

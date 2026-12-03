@@ -161,7 +161,7 @@
 	})
 
 	// ---------- Glisser-déposer ----------
-	const ACCEPT = /\.(txt|fb2|epub|ini|zip)$/i
+	const ACCEPT = /\.(txt|fb2|epub|pdf|ini|zip)$/i
 	let dragDepth = 0
 	const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files')
 	document.addEventListener('dragenter', e => { if (!hasFiles(e)) return; dragDepth++; dropzone.classList.add('dragging') })

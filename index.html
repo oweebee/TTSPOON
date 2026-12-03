@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <title>TTSpoon — Synthèse vocale</title>
-  <link rel="stylesheet" href="./assets/styles.css?v=5">
+  <link rel="stylesheet" href="./assets/styles.css?v=6">
   <link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
   <link rel="alternate icon" href="assets/favicon.png?v=1" type="image/png">
 </head>
@@ -28,8 +28,26 @@
       <span class="brand-name">TTSpoon</span>
       <span class="brand-sub">Synthèse vocale Microsoft Edge</span>
     </div>
-    <span class="edge-note" title="La synthèse passe par le service de lecture à voix haute d'Edge">Fonctionne uniquement dans Microsoft Edge</span>
+    <div class="topbar-actions">
+      <span class="edge-note" title="La synthèse passe par le service de lecture à voix haute d'Edge">Fonctionne uniquement dans Microsoft Edge</span>
+      <button id="history-button" class="btn small" title="Les 50 dernières générations">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2"/></svg>
+        Historique
+      </button>
+    </div>
   </header>
+
+  <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
+    <div class="history-head">
+      <h2 id="history-title">Historique des générations</h2>
+      <button id="history-close" class="btn small ghost" aria-label="Fermer">✕</button>
+    </div>
+    <p class="history-note">Texte formaté et réglages des 50 dernières générations, conservés dans ce navigateur uniquement.</p>
+    <ul id="history-list" class="history-list"></ul>
+    <div class="history-foot">
+      <button id="history-clear" class="btn small ghost">Tout effacer</button>
+    </div>
+  </dialog>
 
   <main class="layout">
 
@@ -42,10 +60,10 @@
           <button id="settingsbutton" class="settingsbutton btn ghost" aria-pressed="false" title="Masquer le texte accélère le chargement des gros livres">Masquer le texte</button>
         </div>
       </div>
-      <input type="file" id="file-input" accept=".txt, .fb2, .epub, .ini, .zip" multiple hidden>
+      <input type="file" id="file-input" accept=".txt, .fb2, .epub, .pdf, .ini, .zip" multiple hidden>
 
       <div class="dropzone" id="dropzone">
-        <textarea class="text" id="text-area" spellcheck="false" placeholder="Collez votre texte ici, ou glissez-déposez un ou plusieurs livres (.txt, .epub, .fb2, .zip)…"></textarea>
+        <textarea class="text" id="text-area" spellcheck="false" placeholder="Collez votre texte ici, ou glissez-déposez un ou plusieurs livres (.txt, .epub, .fb2, .pdf, .zip)…"></textarea>
         <div class="text-hidden-msg">
           <strong>Texte masqué</strong>
           <span>Les livres chargés restent prêts à être générés.</span>
@@ -55,7 +73,7 @@
 
       <div class="editor-foot">
         <span id="text-count">0 caractère</span>
-        <span class="formats">TXT · EPUB · FB2 · ZIP</span>
+        <span class="formats">TXT · EPUB · FB2 · PDF · ZIP</span>
       </div>
 
       <details id="text-tools" class="text-tools">
@@ -492,11 +510,13 @@
   <script src="./assets/env-config.js?v=1"></script>
   <script src="./assets/auth.js?v=1"></script>
   <script src="./assets/jszip.min.js"></script>
-  <script src="./assets/texts_converter.js?v=2"></script>
+  <script src="./assets/pdfjs/pdf.min.js"></script>
+  <script src="./assets/texts_converter.js?v=3"></script>
   <script src="./assets/processing_file.js?v=2"></script>
   <script src="./assets/socket_edge_tts.js?v=3"></script>
-  <script src="./assets/script.js?v=4"></script>
-  <script src="./assets/ui.js?v=6"></script>
+  <script src="./assets/script.js?v=5"></script>
+  <script src="./assets/ui.js?v=7"></script>
+  <script src="./assets/history.js?v=1"></script>
 </body>
 
 </html>

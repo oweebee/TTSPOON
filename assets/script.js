@@ -342,6 +342,8 @@ fileInput.addEventListener('change', (event) => {
 					get_text(file.name.slice(0, file.name.lastIndexOf(".")), convertFb2ToTxt(reader.result), true, "", "", "")
 				} else if ( file_name_toLowerCase.endsWith('.epub') ) {
 					convertEpubToTxt(file).then(result => get_text(file.name.slice(0, file.name.lastIndexOf(".")), result, true, "", "", ""))
+				} else if ( file_name_toLowerCase.endsWith('.pdf') ) {
+					load_pdf(file.name.slice(0, file.name.lastIndexOf(".")), file)
 				} else if ( file_name_toLowerCase.endsWith('.zip') ) {
 					convertZipToTxt(file)
 				}
