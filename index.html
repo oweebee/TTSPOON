@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <title>TTSpoon — Synthèse vocale</title>
-  <link rel="stylesheet" href="./assets/styles.css?v=6">
+  <link rel="stylesheet" href="./assets/styles.css?v=7">
   <link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
   <link rel="alternate icon" href="assets/favicon.png?v=1" type="image/png">
 </head>
@@ -482,6 +482,10 @@
             <button id="file-button-lex" class="btn small">Importer un .lexx</button>
             <a href="./FR.lexx" id="is-lexx" class="link" download>Télécharger FR.lexx</a>
           </div>
+          <div class="dict-current">
+            <small id="lexx-current">Dictionnaire utilisé : FR.lexx</small>
+            <button id="lexx-reset" class="link-btn" hidden>Revenir à FR.lexx</button>
+          </div>
           <input type="file" id="file-input-lex" accept=".lexx" hidden>
         </fieldset>
       </details>
@@ -514,7 +518,7 @@
   <script src="./assets/texts_converter.js?v=3"></script>
   <script src="./assets/processing_file.js?v=2"></script>
   <script src="./assets/socket_edge_tts.js?v=3"></script>
-  <script src="./assets/script.js?v=6"></script>
+  <script src="./assets/script.js?v=7"></script>
   <script src="./assets/ui.js?v=7"></script>
   <script src="./assets/history.js?v=1"></script>
 </body>

@@ -187,7 +187,17 @@ document.addEventListener("DOMContentLoaded", function(event) {
 	load_default_lexx()
 })
 
+// Dictionnaire importé : mémorisé dans le navigateur (lexx_custom_text / lexx_custom_name) et
+// rechargé à l'ouverture de la page à la place de FR.lexx, jusqu'à « Revenir à FR.lexx ».
 function load_default_lexx() {
+	let custom = null
+	try { custom = localStorage.getItem('lexx_custom_text') } catch (e) {}
+	if (custom !== null) {
+		lexx = custom.split("\n")
+		set_lexx_label(localStorage.getItem('lexx_custom_name'))
+		return
+	}
+	set_lexx_label(null)
 	fetch('./FR.lexx')
 		.then(response => response.ok ? response.text() : Promise.reject())
 		.then(text => {
@@ -293,21 +303,37 @@ function margin_lowercase() {
 	}).join('\n')
 }
 
+function set_lexx_label(name) {
+	const label = document.getElementById('lexx-current')
+	const reset = document.getElementById('lexx-reset')
+	if (label) label.textContent = name ? "Dictionnaire utilisé : " + name : "Dictionnaire utilisé : FR.lexx"
+	if (reset) reset.hidden = !name
+	fileButtonLex.textContent = "Importer un .lexx"
+}
+
 fileInputLex.addEventListener('change', (event) => {
-	lexx = []
 	const file = event.target.files[0]
-
-	if (file) {
-		const reader = new FileReader()
-
-		reader.onload = () => {
-			lexx = reader.result.split("\n")
-		}
-		reader.readAsText(file)
-		fileButtonLex.textContent = "Dictionnaire importé"
-	} else {
-		fileButtonLex.textContent = "Importer un .lexx"
+	if (!file) return
+	const reader = new FileReader()
+	reader.onload = () => {
+		lexx = reader.result.split("\n")
+		try {
+			localStorage.setItem('lexx_custom_text', reader.result)
+			localStorage.setItem('lexx_custom_name', file.name)
+		} catch (e) { console.log('Dictionnaire non mémorisé :', e) }
+		set_lexx_label(file.name)
+		fileInputLex.value = ''
 	}
+	reader.readAsText(file)
+})
+
+document.getElementById('lexx-reset').addEventListener('click', () => {
+	try {
+		localStorage.removeItem('lexx_custom_text')
+		localStorage.removeItem('lexx_custom_name')
+	} catch (e) {}
+	lexx = []
+	load_default_lexx()
 })
 
 fileInput.addEventListener('change', (event) => {
