@@ -15,9 +15,12 @@ class ProcessingFile {
 	  const result = [];
 	  let fix_text = text.replace(/[~\|\*\^]/g, "-");
 	  fix_text = fix_text.replace(/\\/g, "/");
-	  fix_text = fix_text.replace(/&/g, " and ");
+	  fix_text = fix_text.replace(/&/g, " et ");
 	  fix_text = fix_text.replace(/</g, "(");
 	  fix_text = fix_text.replace(/>/g, ")");
+	  // Point collé à « ou à une majuscule (ex : « heures.« Il », « heures.Il ») : le service lit « point ».
+	  // On ajoute un espace ; uniquement après une minuscule pour ne pas toucher aux sigles (S.N.C.F.).
+	  fix_text = fix_text.replace(/(\p{Ll})\.(?=[«\p{Lu}])/gu, "$1. ");
 //	  if ( fix_text.includes("\r\n") == true ) {
 //		fix_text = fix_text.replace(/([^\.\,\!\?\:\;\-])\r\n/g, (match, p1) => p1 + ".\r\n")
 //	  } else {

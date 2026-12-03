@@ -127,3 +127,10 @@ test('xml:lang suit la voix, sinon en-US',()=>{
  s.my_voice='Microsoft Server Speech Text to Speech Voice (zh-CN-liaoning, XiaobeiNeural)';
  assert.match(s.mkssml(),/xml:lang='en-US'/);
 });
+test('point collé à « ou à une majuscule : espace ajouté, sigles intacts',()=>{
+ const src=fs.readFileSync('assets/processing_file.js','utf8');
+ const ctx=vm.createContext({});vm.runInContext(src+';this.P=ProcessingFile',ctx);
+ const b=new ctx.P('t','d’heures.« Il arrive. Puis.Il part. La S.N.C.F. roule.',200,100,[],true,'','','');
+ const out=b.all_sentences.join(' ');
+ assert.match(out,/heures\. « Il/);assert.match(out,/Puis\. Il part/);assert.match(out,/S\.N\.C\.F\./);
+});
