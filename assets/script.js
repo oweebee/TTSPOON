@@ -30,6 +30,7 @@ const marginLowercaseBtn = document.getElementById('margin-lowercase-btn')
 const marginIndentedCapitalBtn = document.getElementById('margin-indented-capital-btn')
 const eolDotsRemoveBtn = document.getElementById('eol-dots-remove-btn')
 const eolDotsSemicolonBtn = document.getElementById('eol-dots-semicolon-btn')
+const joinLowercaseBtn = document.getElementById('join-lowercase-btn')
 const replaceWordFrom = document.getElementById('replace-word-from')
 const replaceWordTo = document.getElementById('replace-word-to')
 const replaceWordBtn = document.getElementById('replace-word-btn')
@@ -130,6 +131,7 @@ marginLowercaseBtn.addEventListener('click', e => margin_lowercase())
 marginIndentedCapitalBtn.addEventListener('click', e => margin_indented_capital())
 eolDotsRemoveBtn.addEventListener('click', e => replace_eol_dots(''))
 eolDotsSemicolonBtn.addEventListener('click', e => replace_eol_dots(';'))
+joinLowercaseBtn.addEventListener('click', e => join_lowercase_lines())
 replaceWordBtn.addEventListener('click', e => replace_word())
 
 //save_alloneButton.addEventListener('click', e => start_allone())
@@ -262,6 +264,20 @@ function replace_eol_dots(replacement) {
 	textArea.value = textArea.value.split('\n').map(line =>
 		line.replace(/(?<!\.)\.([ \t\u00A0\r]*)$/, replacement + '$1')
 	).join('\n')
+}
+
+// Ligne dont le premier caractère visible est une minuscule : recollée à la ligne du dessus avec un espace.
+// La ligne du dessus doit être non vide (les lignes vides séparant les paragraphes sont conservées).
+function join_lowercase_lines() {
+	book_loaded = false
+	const out = []
+	for (const line of textArea.value.split('\n')) {
+		const content = line.replace(/^[ \t\u00A0]+/, '')
+		const prev = out.length ? out[out.length - 1].replace(/[ \t\u00A0\r]+$/, '') : ''
+		if (/^\p{Ll}/u.test(content) && prev !== '') out[out.length - 1] = prev + ' ' + content
+		else out.push(line)
+	}
+	textArea.value = out.join('\n')
 }
 
 function margin_lowercase() {

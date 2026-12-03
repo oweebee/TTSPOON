@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <title>TTSpoon — Synthèse vocale</title>
-  <link rel="stylesheet" href="./assets/styles.css?v=4">
+  <link rel="stylesheet" href="./assets/styles.css?v=5">
   <link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
   <link rel="alternate icon" href="assets/favicon.png?v=1" type="image/png">
 </head>
@@ -61,13 +61,14 @@
       <details id="text-tools" class="text-tools">
         <summary>Outils de nettoyage du texte</summary>
         <div class="tools-grid">
-          <button id="clean-parts-btn" class="btn tool">Retirer les « Partie N : »</button>
-          <button id="clean-linebreaks-btn" class="btn tool">Rejoindre les lignes coupées</button>
-          <button id="newline-after-punct-btn" class="btn tool">Retour à la ligne après . ? ! ; : et guillemets</button>
-          <button id="margin-lowercase-btn" class="btn tool">Ramener à la marge les lignes commençant par une majuscule</button>
-          <button id="margin-indented-capital-btn" class="btn tool">Retour à la ligne si 5 espaces ou plus précèdent une majuscule</button>
-          <button id="eol-dots-remove-btn" class="btn tool">Supprimer les points en fin de ligne</button>
-          <button id="eol-dots-semicolon-btn" class="btn tool">Remplacer les points en fin de ligne par « ; »</button>
+          <button id="clean-parts-btn" class="btn tool"><span class="tool-n">1</span>Retirer les « Partie N : »</button>
+          <button id="clean-linebreaks-btn" class="btn tool"><span class="tool-n">2</span>Rejoindre les lignes coupées</button>
+          <button id="join-lowercase-btn" class="btn tool"><span class="tool-n">3</span>Remonter à la ligne du dessus les lignes commençant par une minuscule</button>
+          <button id="margin-indented-capital-btn" class="btn tool"><span class="tool-n">4</span>Retour à la ligne si 5 espaces ou plus précèdent une majuscule</button>
+          <button id="newline-after-punct-btn" class="btn tool"><span class="tool-n">5</span>Retour à la ligne après . ? ! ; : et guillemets</button>
+          <button id="margin-lowercase-btn" class="btn tool"><span class="tool-n">6</span>Ramener à la marge les lignes commençant par une majuscule</button>
+          <button id="eol-dots-remove-btn" class="btn tool"><span class="tool-n">7</span>Supprimer les points en fin de ligne</button>
+          <button id="eol-dots-semicolon-btn" class="btn tool"><span class="tool-n">8</span>Remplacer les points en fin de ligne par « ; »</button>
         </div>
         <div class="replace-row">
           <input type="text" id="replace-word-from" placeholder="Rechercher (même dans un mot)">
@@ -494,7 +495,7 @@
   <script src="./assets/texts_converter.js?v=2"></script>
   <script src="./assets/processing_file.js?v=2"></script>
   <script src="./assets/socket_edge_tts.js?v=3"></script>
-  <script src="./assets/script.js?v=3"></script>
+  <script src="./assets/script.js?v=4"></script>
   <script src="./assets/ui.js?v=6"></script>
 </body>
 

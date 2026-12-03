@@ -576,3 +576,5 @@ input[type="range"]::-moz-range-thumb {
 }
 
 [hidden] { display: none !important; }
+
+.tool-n { flex-shrink: 0; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: .72rem; font-weight: 700; }
