@@ -267,14 +267,16 @@ function replace_eol_dots(replacement) {
 }
 
 // Ligne dont le premier caractère visible est une minuscule : recollée à la ligne du dessus avec un espace.
-// La ligne du dessus doit être non vide (les lignes vides séparant les paragraphes sont conservées).
+// Pas de recollage si la ligne du dessus est vide, ou se termine par . ! ? ; : » ” "
+// (sauf points de suspension « ... » / « … » qui, eux, n'empêchent pas le recollage).
 function join_lowercase_lines() {
 	book_loaded = false
+	const ends_sentence = s => !/(\.\.\.|…)$/.test(s) && /[.!?;:»”"]$/.test(s)
 	const out = []
 	for (const line of textArea.value.split('\n')) {
 		const content = line.replace(/^[ \t\u00A0]+/, '')
 		const prev = out.length ? out[out.length - 1].replace(/[ \t\u00A0\r]+$/, '') : ''
-		if (/^\p{Ll}/u.test(content) && prev !== '') out[out.length - 1] = prev + ' ' + content
+		if (/^\p{Ll}/u.test(content) && prev !== '' && !ends_sentence(prev)) out[out.length - 1] = prev + ' ' + content
 		else out.push(line)
 	}
 	textArea.value = out.join('\n')
